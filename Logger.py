@@ -7,6 +7,10 @@ class Logger:
         self.csv_files = csv_files
         self.file_handles = {}
 
+        # Create folder if it doesn't exist
+        if not os.path.exists(self.folder_path):
+            os.makedirs(self.folder_path)
+
         # Create CSV files if they don't exist
         for file_name in self.csv_files:
             file_path = os.path.join(self.folder_path, file_name)
